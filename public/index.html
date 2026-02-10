@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match Me</title>
+<link rel="stylesheet" href="/app/styles.css">
+</head>
+<body>
+<header>
+<h1>Match Me</h1>
+<p>Only verified users can connect</p>
+</header>
+<main>
+<section>
+<h2>Create User</h2>
+<div class="row">
+<input id="create-name" placeholder="Name">
+<select id="create-gender">
+  <option value="">Gender</option>
+  <option value="female">Female</option>
+  <option value="male">Male</option>
+  <option value="other">Other</option>
+</select>
+<button id="create-btn">Create</button>
+</div>
+<div id="create-out"></div>
+</section>
+<section>
+<h2>Verification</h2>
+<div class="row">
+<input id="verify-user-id" placeholder="User ID">
+<button id="request-token-btn">Request Token</button>
+</div>
+<div class="row">
+<input id="token-input" placeholder="Token">
+<button id="verify-btn">Verify</button>
+</div>
+<div id="verify-out"></div>
+</section>
+<section>
+<h2>Connect</h2>
+<div class="row">
+<input id="from-id" placeholder="From User ID">
+<input id="to-id" placeholder="To User ID">
+<button id="connect-btn">Connect</button>
+</div>
+<div id="connect-out"></div>
+</section>
+<section>
+<h2>Users</h2>
+<button id="refresh-users">Refresh</button>
+<div id="users-list"></div>
+</section>
+<section>
+<h2>Connections</h2>
+<div class="row">
+<button id="refresh-connections">Refresh</button>
+<button id="prefill-latest">Prefill messaging from latest</button>
+</div>
+<div id="connections-list"></div>
+</section>
+<section>
+<h2>Messaging</h2>
+<div class="row">
+<input id="msg-conv" placeholder="Conversation ID (e.g. 1-2)">
+<button id="refresh-msgs">Load Messages</button>
+</div>
+<div id="messages-list"></div>
+<div class="row">
+<input id="msg-from" placeholder="From User ID">
+<input id="msg-text" placeholder="Your message">
+<button id="send-msg">Send</button>
+</div>
+<div id="msg-out"></div>
+</section>
+</main>
+<script src="/app/app.js"></script>
+</body>
+</html>

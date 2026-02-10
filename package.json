@@ -1,0 +1,27 @@
+{
+  "name": "match-me",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "docker:build": "docker build -t match-me .",
+    "docker:run": "docker run --rm -p 3000:3000 --name match-me -e PORT=3000 -e ORIGIN=* -e RATE_LIMIT_WINDOW_MS=900000 -e RATE_LIMIT_MAX=200 -e DATA_PATH=/data/data.json -v $(pwd)/data:/data match-me",
+    "compose:up": "docker compose up -d --build",
+    "compose:down": "docker compose down",
+    "validate": "bash scripts/validate.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1"
+  }
+}
